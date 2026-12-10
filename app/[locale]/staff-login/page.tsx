@@ -4,8 +4,8 @@ import { AuthCard, AuthLayout } from "@/components/auth/auth-card";
 import { LegalLinks } from "@/components/legal/legal-links";
 import { StaffLoginForm } from "./staff-login-form";
 
-// Linked from nowhere and told not to be indexed: staff reach it because they
-// were given the address, not because they found it.
+// Linked only from the foot of the marketplace sign-in page, and told not to be
+// indexed: findable by staff who go looking, absent from search results.
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };

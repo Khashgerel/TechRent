@@ -92,7 +92,7 @@
       "oauthFailed": "Sign-in failed. Please try again."
     },
     "orContinueWith": "or continue with",
-    "socialOnlySubtitle": "Sign in with Google or Facebook to create your own account."
+    "socialOnlySubtitle": "Sign in with Google to create your own account."
   },
   "landing": {
     "heroTitle": "Equipment, operators and clients in one place",
@@ -997,9 +997,9 @@
       {
         "title": "2. What we collect when you sign in",
         "body": [
-          "You sign in with a Google or Facebook account. The provider passes us its own unique identifier for you, your name, your email address and a link to your profile picture if you have one.",
+          "You sign in with a Google account. The provider passes us its own unique identifier for you, your name, your email address and a link to your profile picture if you have one.",
           "We never see or receive your password, and we do not store the provider's access token: the provider is asked who you are once, at sign-in, and we never make a request on your behalf afterwards.",
-          "If a Facebook account has no verified email address, or you decline the email permission, the account is created without an email address."
+          "If the provider passes no email address, the account is created without one."
         ]
       },
       {
@@ -1038,7 +1038,7 @@
         "body": [
           "Parties working together on one booking see as much as the booking requires: the client company sees who the equipment owner and operator are, and the owner and operator see who the client is.",
           "Platform staff access information in order to run the service, carry out verification and resolve complaints.",
-          "Service providers: hosting runs on Vercel and the database on Neon (Singapore); Google and Facebook at sign-in; QPay's sandbox for wallet top-ups. Note that data is therefore stored outside Mongolia."
+          "Service providers: hosting runs on Vercel and the database on Neon (Singapore); Google at sign-in; QPay's sandbox for wallet top-ups. Note that data is therefore stored outside Mongolia."
         ]
       },
       {
@@ -1092,7 +1092,7 @@
       {
         "title": "2. Your account",
         "body": [
-          "An account is created with a Google or Facebook account. One person uses one account.",
+          "An account is created with a Google account. One person uses one account.",
           "You are responsible for what happens under your account. Do not let anyone else use it.",
           "Platform staff sign in on a separate page with a username and password, and a staff account is never held alongside the client, owner or operator roles."
         ]

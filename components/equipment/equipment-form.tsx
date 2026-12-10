@@ -248,12 +248,14 @@ export function EquipmentForm({
           ) : null}
 
           {fields.map((spec, index) => (
-            <div key={spec.id} className="flex items-center gap-2">
+            <div key={spec.id} className="flex flex-wrap items-center gap-2">
               <Input
+                className="min-w-0 flex-1 basis-36"
                 placeholder={tf("specName")}
                 {...register(`specs.${index}.name`)}
               />
               <Input
+                className="min-w-0 flex-1 basis-36"
                 placeholder={tf("specValue")}
                 {...register(`specs.${index}.value`)}
               />
@@ -271,7 +273,7 @@ export function EquipmentForm({
         </CardBody>
       </Card>
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" size="lg" disabled={pending}>
           {equipmentId ? tf("update") : tf("create")}
         </Button>

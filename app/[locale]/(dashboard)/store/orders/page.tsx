@@ -97,7 +97,7 @@ export default async function StoreOrdersPage({
                     ) : null}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-3">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Badge tone={STATUS_TONE[order.status]}>
                     {t(`orderStatus.${order.status}`)}
                   </Badge>

@@ -36,15 +36,23 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({
   className,
   showText = true,
+  textClassName,
 }: {
   className?: string;
   showText?: boolean;
+  /** Lets a crowded bar drop the wordmark and keep the mark. */
+  textClassName?: string;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark />
       {showText ? (
-        <span className="text-[17px] font-extrabold tracking-tight text-ink-900">
+        <span
+          className={cn(
+            "text-[17px] font-extrabold tracking-tight text-ink-900",
+            textClassName,
+          )}
+        >
           Тек<span className="text-accent-500">Рент</span>
         </span>
       ) : null}

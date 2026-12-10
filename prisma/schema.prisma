@@ -104,14 +104,16 @@ model LoginAttempt {
 
 enum OAuthProvider {
   GOOGLE
+  /// Retired, and kept only so stored rows still name something the enum has.
+  /// Nothing offers or accepts it — see `lib/auth/oauth.ts`.
   FACEBOOK
 }
 
 /**
  * A social identity linked to an account.
  *
- * Kept in its own table rather than as columns on User so one person can sign
- * in with Google today and Facebook tomorrow and land on the same account.
+ * Kept in its own table rather than as columns on User so one person signing
+ * in through more than one provider lands on the same account.
  * No tokens are stored: the provider is asked who the visitor is once, at
  * sign-in, and nothing is called on their behalf afterwards.
  */

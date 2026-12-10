@@ -90,7 +90,7 @@ export default async function AdminAcademyPage({
                   </p>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-4 text-[12px] text-ink-500">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-500">
                   <span className="tabular">
                     {t("admin.academy.enrolled", { count: course._count.enrollments })}
                   </span>

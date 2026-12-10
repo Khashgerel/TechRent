@@ -155,11 +155,11 @@ export function OfferCard({ offer }: { offer: Offer }) {
         offer.status === "DECLINED" && "opacity-55",
       )}
     >
-      <div className="flex gap-4 p-4">
+      <div className="flex gap-3 p-4 sm:gap-4">
         <EquipmentThumb
           category={offer.equipment.category}
           photo={offer.equipment.photos[0]}
-          className="size-20 shrink-0 rounded-[12px]"
+          className="size-16 shrink-0 rounded-[12px] sm:size-20"
           iconClassName="size-7"
         />
 
@@ -229,18 +229,20 @@ export function OfferCard({ offer }: { offer: Offer }) {
             {visibleFactors.map((factor) => {
               const Icon = FACTOR_ICON[factor.key];
               return (
-                <li key={factor.key} className="flex items-center gap-3">
+                // The reason sentence takes a line of its own on a phone: name,
+                // bar and sentence side by side need more width than there is.
+                <li key={factor.key} className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Icon className="size-4 shrink-0 text-ink-400" />
-                  <span className="w-24 shrink-0 text-[12px] font-bold text-ink-700">
+                  <span className="w-20 shrink-0 text-[12px] font-bold text-ink-700 sm:w-24">
                     {t(`match.factors.${factor.key}`)}
                   </span>
-                  <span className="relative h-2 flex-1 overflow-hidden rounded-full bg-ink-200">
+                  <span className="relative h-2 min-w-12 flex-1 overflow-hidden rounded-full bg-ink-200">
                     <span
                       className="absolute inset-y-0 left-0 rounded-full bg-brand-500"
                       style={{ width: `${Math.max(2, factor.score)}%` }}
                     />
                   </span>
-                  <span className="w-44 shrink-0 text-right text-[12px] text-ink-600">
+                  <span className="w-full pl-7 text-[12px] text-ink-600 sm:w-44 sm:shrink-0 sm:pl-0 sm:text-right">
                     {reasonFor(factor)}
                   </span>
                 </li>
@@ -251,7 +253,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
       ) : null}
 
       {!decided ? (
-        <div className="flex items-center gap-2 border-t border-ink-200/70 px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2 border-t border-ink-200/70 px-4 py-3">
           <Button
             disabled={pending}
             onClick={() =>

@@ -33,18 +33,18 @@ export function BookingDetail({ detail }: { detail: Detail }) {
     <div className="grid gap-4 lg:grid-cols-5">
       <div className="flex flex-col gap-4 lg:col-span-3">
         <Card>
-          <CardBody className="flex gap-4">
+          <CardBody className="flex gap-3 sm:gap-4">
             {booking.equipment ? (
               <EquipmentThumb
                 category={booking.equipment.category}
                 photo={booking.equipment.photos[0]}
-                className="size-20 shrink-0 rounded-[12px]"
+                className="size-16 shrink-0 rounded-[12px] sm:size-20"
                 iconClassName="size-7"
               />
             ) : null}
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
                 <div className="min-w-0">
                   <p className="truncate text-[16px] font-bold text-ink-900">
                     {booking.order.title}

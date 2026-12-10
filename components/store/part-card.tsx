@@ -108,7 +108,7 @@ export function PartCard({
                 type="button"
                 variant="outline"
                 size="icon"
-                className="size-8"
+                className="size-9 sm:size-8"
                 aria-label={t("decrease")}
                 onClick={() => onSetQuantity(part.id, quantity - 1)}
               >
@@ -121,7 +121,7 @@ export function PartCard({
                 type="button"
                 variant="outline"
                 size="icon"
-                className="size-8"
+                className="size-9 sm:size-8"
                 aria-label={t("increase")}
                 disabled={atStockLimit || quantity >= MAX_LINE_QUANTITY}
                 onClick={() => onSetQuantity(part.id, quantity + 1)}

@@ -81,7 +81,7 @@ export function InvoicePanel({
             {invoice.senderInvoiceNo}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <Badge tone="caution">{t("states.unpaid")}</Badge>
           <span className="text-[16px] font-extrabold text-ink-900 tabular">
             {formatMNT(invoice.amount, locale)}
@@ -98,7 +98,7 @@ export function InvoicePanel({
             <img
               src={`data:image/png;base64,${invoice.qrImage}`}
               alt={t("qrAlt")}
-              className="size-44 rounded-[var(--radius-control)] border border-ink-200 bg-white p-2"
+              className="size-40 max-w-full rounded-[var(--radius-control)] border border-ink-200 bg-white p-2 sm:size-44"
             />
           </div>
         ) : null}

@@ -52,7 +52,9 @@ export function BookingRow({
   return (
     <div
       className={cn(
-        "flex items-center gap-3.5 border-b border-ink-200/70 px-4 py-3 last:border-0",
+        // Wraps so the money and the status drop to their own line rather than
+        // squeezing the title to a few characters on a phone.
+        "flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b border-ink-200/70 px-4 py-3 last:border-0",
         className,
       )}
     >
@@ -63,7 +65,7 @@ export function BookingRow({
         iconClassName="size-5"
       />
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-48">
         <p className="truncate text-[14px] font-bold text-ink-900">
           {booking.title}
         </p>
@@ -85,7 +87,7 @@ export function BookingRow({
         </p>
       </div>
 
-      <div className="shrink-0 text-right">
+      <div className="ml-auto shrink-0 text-right">
         <p className="text-[14px] font-extrabold text-ink-900 tabular">
           {formatMNT(booking.payout ?? booking.totalAmount, locale)}
         </p>

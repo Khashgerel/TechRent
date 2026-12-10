@@ -106,35 +106,39 @@ export function SearchFilters() {
               type="number"
               placeholder={t("min")}
               defaultValue={get("minRate")}
-              className="tabular"
+              className="min-w-0 tabular"
               onBlur={(e) => apply({ minRate: e.target.value })}
             />
             <Input
               type="number"
               placeholder={t("max")}
               defaultValue={get("maxRate")}
-              className="tabular"
+              className="min-w-0 tabular"
               onBlur={(e) => apply({ maxRate: e.target.value })}
             />
           </div>
         </Field>
 
         <Field label={t("dates")}>
-          <div className="flex items-center gap-2">
+          {/* A date input carries a wide intrinsic size that will not shrink,
+              so the pair stacks rather than widening the whole filter card. */}
+          <div className="flex flex-col gap-2 min-[400px]:flex-row min-[400px]:items-center">
             <Input
               type="date"
+              className="min-w-0"
               defaultValue={get("start")}
               onChange={(e) => apply({ start: e.target.value })}
             />
             <Input
               type="date"
+              className="min-w-0"
               defaultValue={get("end")}
               onChange={(e) => apply({ end: e.target.value })}
             />
           </div>
         </Field>
 
-        <div className="flex items-end gap-2 xl:col-span-2">
+        <div className="flex flex-wrap items-end gap-2 xl:col-span-2">
           <label className="flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-ink-200 px-3 text-[13px] font-semibold text-ink-700">
             <input
               type="checkbox"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Bell, Menu, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -34,13 +34,32 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const unread = badges?.notifications ?? 0;
 
+  // While the navigation drawer is over the page, Escape closes it and the page
+  // behind it stays put — otherwise a scroll aimed at the drawer moves the page.
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
   return (
     <div className="flex min-h-dvh flex-col">
       {impersonator ? (
         <ImpersonationBanner subjectName={name} actorName={impersonator} />
       ) : null}
 
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-ink-200 bg-surface/90 px-4 backdrop-blur-md">
+      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-ink-200 bg-surface/90 px-3 backdrop-blur-md sm:gap-3 sm:px-4">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
@@ -51,10 +70,12 @@ export function AppShell({
         </button>
 
         <Link href="/" className="shrink-0">
-          <Logo />
+          {/* The wordmark is the first thing to go on a narrow bar — the mark
+              still carries the brand, and the controls need the room. */}
+          <Logo textClassName="hidden min-[400px]:inline" />
         </Link>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
           <LanguageSwitcher />
           <Link
             href="/notifications"

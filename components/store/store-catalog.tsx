@@ -170,7 +170,7 @@ export function StoreCatalog({
                       type="button"
                       aria-label={tc("common.delete")}
                       onClick={() => setQuantity(line.part.id, 0)}
-                      className="shrink-0 rounded p-1 text-ink-400 transition-colors hover:bg-ink-100 hover:text-critical"
+                      className="shrink-0 rounded p-2 text-ink-400 transition-colors hover:bg-ink-100 hover:text-critical sm:p-1"
                     >
                       <Trash2 className="size-4" />
                     </button>

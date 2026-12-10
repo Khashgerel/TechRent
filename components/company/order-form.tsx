@@ -192,7 +192,7 @@ export function OrderForm({ defaults }: { defaults?: Partial<OrderFormValues> })
         </CardBody>
       </Card>
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" size="lg" disabled={pending}>
           <Sparkles />
           {tf("submit")}

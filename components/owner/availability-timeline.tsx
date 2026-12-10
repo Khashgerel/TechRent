@@ -102,7 +102,7 @@ export function AvailabilityTimeline({
         <Select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          className="h-9 w-auto min-w-52"
+          className="h-9 w-full sm:w-auto sm:min-w-52"
         >
           <option value="all">{t("allEquipment")}</option>
           {equipment.map((item) => (
@@ -112,7 +112,7 @@ export function AvailabilityTimeline({
           ))}
         </Select>
 
-        <div className="ml-auto flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 sm:ml-auto">
           <Legend swatch="bg-brand-600" label={t("booked")} />
           <Legend swatch="bg-caution" label={t("blocked")} />
 

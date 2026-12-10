@@ -93,7 +93,7 @@ export function StoreFilters() {
           </Select>
         </Field>
 
-        <div className="flex items-end gap-2 xl:col-span-3">
+        <div className="flex flex-wrap items-end gap-2 xl:col-span-3">
           <label className="flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-ink-200 px-3 text-[13px] font-semibold text-ink-700">
             <input
               type="checkbox"

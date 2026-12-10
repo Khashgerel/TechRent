@@ -98,7 +98,7 @@ export default async function AdminUsersPage({
                 >
                   <Avatar name={user.name} className="shrink-0" />
 
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-48">
                     <p className="flex items-center gap-2 truncate text-[14px] font-bold text-ink-900">
                       {user.name}
                       {user.suspendedAt ? (
@@ -112,8 +112,8 @@ export default async function AdminUsersPage({
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-col items-start gap-1 sm:items-end">
+                    <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                       {user.roles.map((role) => (
                         <Badge key={role} tone="neutral">
                           {t(`roles.${role}`)}

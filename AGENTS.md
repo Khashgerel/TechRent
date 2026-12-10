@@ -42,7 +42,7 @@ demo — real database and real state machines, simulated money.
   default locale. Add keys to both files — `check:messages` enforces it.
 - **Notifications** store a `type` + `data` payload and are translated at render
   time, so they are language-agnostic in storage.
-- **Auth** is a signed JWT cookie (`lib/auth/session.ts`), not Auth.js. Google/Facebook sign-in is hand-rolled in `lib/auth/oauth.ts` and stores
+- **Auth** is a signed JWT cookie (`lib/auth/session.ts`), not Auth.js. Google sign-in is hand-rolled in `lib/auth/oauth.ts` and stores
   no provider tokens. The proxy
   does an optimistic cookie-presence check; real enforcement is in server
   components and actions via `lib/auth/guards.ts`.

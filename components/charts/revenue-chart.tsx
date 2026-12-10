@@ -38,10 +38,13 @@ export function RevenueChart({ data }: { data: RevenuePoint[] }) {
             tick={{ fill: CHART_INK.label, fontSize: 12, fontWeight: 600 }}
             dy={6}
           />
+          {/* The axis is sized to its ticks: the compact Mongolian amounts
+              ("26.0 сая₮") are wider than a fixed gutter and fold onto two
+              lines on a phone. */}
           <YAxis
             tickLine={false}
             axisLine={false}
-            width={64}
+            width="auto"
             tick={{ fill: CHART_INK.label, fontSize: 11 }}
             tickFormatter={(value: number) => formatMNTCompact(value, locale)}
           />

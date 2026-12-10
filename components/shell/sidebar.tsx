@@ -38,7 +38,9 @@ function NavLink({
       href={item.href}
       onClick={onNavigate}
       className={cn(
-        "group flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-[13px] font-semibold transition-colors",
+        // Taller rows in the drawer, where these are thumb targets; the desktop
+        // sidebar at lg keeps its denser spacing.
+        "group flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2.5 text-[13px] font-semibold transition-colors lg:py-2",
         active
           ? "bg-brand-600 text-white shadow-sm"
           : "text-ink-600 hover:bg-ink-100 hover:text-ink-900",

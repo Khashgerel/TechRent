@@ -1,13 +1,18 @@
 import type { OAuthProvider } from "@/lib/generated/prisma/enums";
 
 /**
- * Google and Facebook sign-in, hand-rolled.
+ * Google sign-in, hand-rolled.
  *
  * The authorization-code flow is three requests — send the visitor to the
  * provider, swap the returned code for a token, ask who they are — and this is
  * all of it. Auth.js would bring its own session and adapter conventions, and
  * TechRent already has a signed cookie it trusts (`./session`), so the smaller
  * piece is the flow rather than the framework.
+ *
+ * Facebook was offered once and has been retired. `OAuthProvider` keeps its
+ * `FACEBOOK` value so no stored row is left pointing at a name the enum no
+ * longer has, but nothing here serves it: it has no entry below, so its slug
+ * resolves to nothing and its routes answer 404.
  *
  * No provider token is stored. The provider is asked who the visitor is once,
  * at sign-in, and nothing is ever called on their behalf afterwards.
@@ -27,7 +32,13 @@ export type ProviderConfig = {
   scope: string;
 };
 
-export const PROVIDERS: Record<OAuthProvider, ProviderConfig> = {
+/**
+ * Every provider on offer, keyed by its enum value.
+ *
+ * `satisfies` rather than an annotation so the map may be partial — a retired
+ * provider has no entry — while `PROVIDERS.GOOGLE` still types as present.
+ */
+export const PROVIDERS = {
   GOOGLE: {
     id: "GOOGLE",
     slug: "google",
@@ -36,17 +47,7 @@ export const PROVIDERS: Record<OAuthProvider, ProviderConfig> = {
     userInfoUrl: "https://openidconnect.googleapis.com/v1/userinfo",
     scope: "openid email profile",
   },
-  FACEBOOK: {
-    id: "FACEBOOK",
-    slug: "facebook",
-    authorizeUrl: "https://www.facebook.com/v21.0/dialog/oauth",
-    tokenUrl: "https://graph.facebook.com/v21.0/oauth/access_token",
-    // Facebook returns no email when the account has none verified, or when
-    // the visitor declines the permission — `normalizeProfile` allows for it.
-    userInfoUrl: "https://graph.facebook.com/me?fields=id,name,email,picture",
-    scope: "email public_profile",
-  },
-};
+} satisfies Partial<Record<OAuthProvider, ProviderConfig>>;
 
 export function providerFromSlug(slug: string): ProviderConfig | null {
   const match = Object.values(PROVIDERS).find((p) => p.slug === slug);
@@ -54,10 +55,9 @@ export function providerFromSlug(slug: string): ProviderConfig | null {
 }
 
 function credentialsFor(provider: OAuthProvider) {
-  const prefix = provider === "GOOGLE" ? "GOOGLE" : "FACEBOOK";
   return {
-    clientId: process.env[`${prefix}_CLIENT_ID`],
-    clientSecret: process.env[`${prefix}_CLIENT_SECRET`],
+    clientId: process.env[`${provider}_CLIENT_ID`],
+    clientSecret: process.env[`${provider}_CLIENT_SECRET`],
   };
 }
 
@@ -69,6 +69,11 @@ function credentialsFor(provider: OAuthProvider) {
  * the same shape as `qpayConfigured`.
  */
 export function providerConfigured(provider: OAuthProvider) {
+  // A retired provider stays unconfigured even where its credentials are still
+  // sitting in the environment, so pulling the secrets is tidying rather than
+  // the thing that switches it off.
+  if (!(provider in PROVIDERS)) return false;
+
   const { clientId, clientSecret } = credentialsFor(provider);
   return Boolean(clientId && clientSecret);
 }
@@ -118,36 +123,21 @@ export type OAuthProfile = {
 };
 
 /**
- * Turns a provider's answer into the few fields an account needs.
+ * Turns Google's userinfo answer into the few fields an account needs.
  *
- * Google and Facebook disagree on nearly every key — `sub` against `id`,
- * a picture string against a nested data object — so the differences are
- * flattened here rather than at the call site. Pure, and tested.
+ * Shaped to the one provider on offer: `sub` for the identifier, `picture` as
+ * a plain URL. A second provider would need its own reading of those keys —
+ * they agree on almost none of them. Pure, and tested.
  */
 export function normalizeProfile(
-  provider: OAuthProvider,
   raw: Record<string, unknown>,
 ): OAuthProfile | null {
-  const id = provider === "GOOGLE" ? raw.sub : raw.id;
+  const id = raw.sub;
   if (typeof id !== "string" || id.length === 0) return null;
 
   const email = typeof raw.email === "string" ? raw.email.toLowerCase() : null;
   const name = typeof raw.name === "string" && raw.name.trim() ? raw.name : null;
-
-  let avatarUrl: string | null = null;
-  if (provider === "GOOGLE") {
-    avatarUrl = typeof raw.picture === "string" ? raw.picture : null;
-  } else {
-    const picture = raw.picture as
-      | { data?: { url?: unknown; is_silhouette?: unknown } }
-      | undefined;
-    const url = picture?.data?.url;
-    // Facebook hands out a generic silhouette rather than nothing at all.
-    avatarUrl =
-      typeof url === "string" && picture?.data?.is_silhouette !== true
-        ? url
-        : null;
-  }
+  const avatarUrl = typeof raw.picture === "string" ? raw.picture : null;
 
   return { providerAccountId: id, name, email, avatarUrl };
 }
@@ -203,5 +193,5 @@ export async function fetchProfile(
   if (!response.ok) return null;
 
   const raw = (await response.json()) as Record<string, unknown>;
-  return normalizeProfile(provider.id, raw);
+  return normalizeProfile(raw);
 }

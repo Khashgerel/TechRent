@@ -82,13 +82,13 @@ export default async function EquipmentDetailPage({
               iconClassName="size-16"
             />
             {equipment.photos.length > 1 ? (
-              <div className="flex gap-2 border-t border-ink-200/70 p-3">
+              <div className="flex gap-2 overflow-x-auto border-t border-ink-200/70 p-3 scrollbar-thin">
                 {equipment.photos.slice(1, 6).map((photo, index) => (
                   <EquipmentThumb
                     key={index}
                     category={equipment.category}
                     photo={photo}
-                    className="size-16 rounded-[10px]"
+                    className="size-16 shrink-0 rounded-[10px]"
                   />
                 ))}
               </div>

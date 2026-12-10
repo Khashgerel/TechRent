@@ -35,10 +35,12 @@ export function MagnitudeBars({
 
         return (
           <li key={row.id} className="flex items-center gap-3">
-            <span className="w-40 shrink-0 truncate text-[13px] font-semibold text-ink-700">
+            {/* Narrower on a phone, where a 10rem name column would leave the
+                bar itself a few pixels wide. */}
+            <span className="w-24 shrink-0 truncate text-[13px] font-semibold text-ink-700 sm:w-40">
               {row.name}
             </span>
-            <span className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-ink-100">
+            <span className="relative h-2.5 min-w-8 flex-1 overflow-hidden rounded-full bg-ink-100">
               <span
                 className="absolute inset-y-0 left-0 rounded-full transition-all"
                 style={{

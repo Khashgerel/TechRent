@@ -33,7 +33,7 @@ Spreadsheet priorities are carried through verbatim: **Required**
 
 | ID | Requirement | Priority | State | Evidence |
 |---|---|---|---|---|
-| **A01** | Registration and login | Required | **done** (2026-10-28) | Google/Facebook sign-up opens an account with no further questions ([lib/auth/oauth.ts](../lib/auth/oauth.ts)); dormant until the provider secrets are set. Phone + OTP still works where the demo password gate is off |
+| **A01** | Registration and login | Required | **done** (2026-10-28) | Google sign-up opens an account with no further questions ([lib/auth/oauth.ts](../lib/auth/oauth.ts)); dormant until the provider secrets are set. Phone + OTP still works where the demo password gate is off |
 | **A02** | Multi-role users | Required | **done** (2026-10-28) | `User.roles` + `activeRole`; `requireRole` asks what is *held*, and booking permissions come from what the actor is on that booking |
 | **A03** | Identity / company verification | Required | partial | `User.verification` + admin verify/reject ([admin/users](<../app/[locale]/(dashboard)/admin/users/page.tsx>)); no documents, no per-document review trail |
 | **A04** | Licence / qualification verification | Required | missing | Only proxies: `OperatorProfile.skills[]`, `level`, Academy `Certificate` |

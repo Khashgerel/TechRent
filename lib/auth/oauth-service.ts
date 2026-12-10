@@ -37,7 +37,7 @@ function fallbackName(profile: OAuthProfile) {
  * Three cases, in order: the social identity is already linked; it is not, but
  * an account holds the same email, so the identity is linked to it; or neither,
  * so a new account is opened. The middle case is what stops one person ending
- * up with a Google account and a separate Facebook account.
+ * up with a second account per provider they sign in through.
  */
 export async function signInWithOAuth(
   provider: OAuthProvider,

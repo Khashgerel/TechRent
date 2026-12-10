@@ -60,7 +60,7 @@ switches to English — worth flipping once early so the room knows it is there.
 
 **Screen:** `/mn/login`
 
-Sign-in is Google (and Facebook once its app is approved). Signing up asks for
+Sign-in is Google. Signing up asks for
 nothing beyond what the provider returns.
 
 > "Anyone can sign up in one click. We ask for nothing up front — no forms, no

@@ -125,7 +125,7 @@ export default async function AdminTransactionsPage({
                       {t(`admin.ledger.types.${transaction.type}`)}
                     </Badge>
 
-                    <span className="min-w-0 flex-1 truncate text-[13px] font-bold text-ink-900">
+                    <span className="min-w-0 flex-1 basis-40 truncate text-[13px] font-bold text-ink-900">
                       {transaction.booking?.order.title ??
                         (transaction.storeOrderId
                           ? t("admin.ledger.storeOrder")

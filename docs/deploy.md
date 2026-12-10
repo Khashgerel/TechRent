@@ -52,7 +52,6 @@ Development. For a new environment:
 | `DATABASE_URL` | The Neon **pooled** connection string |
 | `SESSION_SECRET` | 32+ random bytes — `openssl rand -base64 32` |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Optional. Enables Google sign-in |
-| `FACEBOOK_CLIENT_ID` / `FACEBOOK_CLIENT_SECRET` | Optional. Enables Facebook sign-in |
 | `OAUTH_BASE_URL` | Optional. Overrides the callback origin — only needed behind a tunnel |
 
 `SESSION_SECRET` signs the session cookie (`lib/auth/session.ts`). Changing it
@@ -117,9 +116,15 @@ exercises the pooled connection and warms the routes.
 
 ## Social sign-in
 
-Google and Facebook sign-in ships dormant: `lib/auth/oauth.ts` renders a button
-only for a provider that has **both** halves of its credential set, so with no
-variables there is nothing to see and nothing to break.
+Google sign-in ships dormant: `lib/auth/oauth.ts` renders a button only for a
+provider that has **both** halves of its credential set, so with no variables
+there is nothing to see and nothing to break.
+
+Facebook was offered once and has been retired. It has no entry in `PROVIDERS`,
+so its routes answer 404 and `FACEBOOK_CLIENT_ID` / `FACEBOOK_CLIENT_SECRET` do
+nothing wherever they are still set — removing them is tidying, not the switch.
+The `FACEBOOK` value stays in the `OAuthProvider` enum so stored rows keep
+naming something the enum has.
 
 **This project has two production URLs**, and both serve the app:
 
@@ -141,7 +146,6 @@ same way every time (`redirect_uri_mismatch`):
 
 ```
 https://tech-rent-hazel.vercel.app/api/auth/google/callback
-https://tech-rent-hazel.vercel.app/api/auth/facebook/callback
 ```
 
 Change `OAUTH_BASE_URL` and the registered URIs together, never one alone.
@@ -150,13 +154,6 @@ A Google consent screen starts in **Testing** mode, where only the emails added
 as test users can sign in — useful if the demo should stay invitation-only, and
 **Publish app** opens it to anyone. An app asking only for email and profile,
 as this one does, needs no verification review.
-
-Two things worth knowing before pointing anyone at Facebook. A Facebook app
-stays in development mode until it passes review, during which only its own
-admins, developers and testers can sign in; and Facebook returns no email when
-the account has none verified or the person declines the permission, in which
-case the account is created without one and cannot be matched to an existing
-account by email later.
 
 Signing in opens an account that holds the **client** role only, with no profile
 and nothing else asked for. The company details are collected at

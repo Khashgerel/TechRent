@@ -35,12 +35,7 @@ describe("providerConfigured", () => {
   });
 
   it("reports no providers, and social sign-in off, when nothing is set", () => {
-    for (const key of [
-      "GOOGLE_CLIENT_ID",
-      "GOOGLE_CLIENT_SECRET",
-      "FACEBOOK_CLIENT_ID",
-      "FACEBOOK_CLIENT_SECRET",
-    ]) {
+    for (const key of ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]) {
       delete process.env[key];
     }
     expect(configuredProviders()).toEqual([]);
@@ -48,22 +43,31 @@ describe("providerConfigured", () => {
   });
 
   it("offers only the providers that are configured", () => {
-    delete process.env.FACEBOOK_CLIENT_ID;
-    delete process.env.FACEBOOK_CLIENT_SECRET;
     configureGoogle();
 
     expect(configuredProviders().map((p) => p.id)).toEqual(["GOOGLE"]);
     expect(oauthEnabled()).toBe(true);
+  });
+
+  // Facebook was retired. Leaving its credentials behind in an environment
+  // must not bring it back, so the check is the provider map and not the env.
+  it("stays off for a retired provider even with its credentials set", () => {
+    configureGoogle();
+    process.env.FACEBOOK_CLIENT_ID = "facebook-client";
+    process.env.FACEBOOK_CLIENT_SECRET = "facebook-secret";
+
+    expect(providerConfigured("FACEBOOK")).toBe(false);
+    expect(configuredProviders().map((p) => p.id)).toEqual(["GOOGLE"]);
   });
 });
 
 describe("providerFromSlug", () => {
   it("resolves the slugs used in the callback path", () => {
     expect(providerFromSlug("google")?.id).toBe("GOOGLE");
-    expect(providerFromSlug("facebook")?.id).toBe("FACEBOOK");
   });
 
-  it("refuses anything else", () => {
+  it("refuses anything else, a retired provider included", () => {
+    expect(providerFromSlug("facebook")).toBeNull();
     expect(providerFromSlug("twitter")).toBeNull();
     expect(providerFromSlug("")).toBeNull();
   });
@@ -77,8 +81,8 @@ describe("redirectUriFor", () => {
   });
 
   it("tolerates a trailing slash on the base URL", () => {
-    expect(redirectUriFor("https://example.com/", PROVIDERS.FACEBOOK)).toBe(
-      "https://example.com/api/auth/facebook/callback",
+    expect(redirectUriFor("https://example.com/", PROVIDERS.GOOGLE)).toBe(
+      "https://example.com/api/auth/google/callback",
     );
   });
 });
@@ -118,7 +122,7 @@ describe("authorizeUrlFor", () => {
 describe("normalizeProfile", () => {
   it("reads Google's shape", () => {
     expect(
-      normalizeProfile("GOOGLE", {
+      normalizeProfile({
         sub: "116",
         name: "Болд Доржийн",
         email: "Bold@Example.COM",
@@ -132,40 +136,30 @@ describe("normalizeProfile", () => {
     });
   });
 
-  it("reads Facebook's nested picture", () => {
+  it("ignores a picture that is not a plain URL", () => {
     expect(
-      normalizeProfile("FACEBOOK", {
-        id: "99",
+      normalizeProfile({
+        sub: "99",
         name: "Болд",
-        email: "b@example.com",
-        picture: { data: { url: "https://img/b.jpg", is_silhouette: false } },
-      })?.avatarUrl,
-    ).toBe("https://img/b.jpg");
-  });
-
-  it("treats Facebook's silhouette as no picture at all", () => {
-    expect(
-      normalizeProfile("FACEBOOK", {
-        id: "99",
-        name: "Болд",
-        picture: { data: { url: "https://img/default.jpg", is_silhouette: true } },
+        picture: { data: { url: "https://img/b.jpg" } },
       })?.avatarUrl,
     ).toBeNull();
   });
 
-  it("accepts a profile with no email, which Facebook may well return", () => {
-    const profile = normalizeProfile("FACEBOOK", { id: "99", name: "Болд" });
+  // `User.email` is nullable, and the account is opened either way.
+  it("accepts a profile with no email", () => {
+    const profile = normalizeProfile({ sub: "99", name: "Болд" });
     expect(profile).not.toBeNull();
     expect(profile?.email).toBeNull();
   });
 
   it("rejects an answer with no account id", () => {
-    expect(normalizeProfile("GOOGLE", { name: "Болд" })).toBeNull();
-    expect(normalizeProfile("GOOGLE", { sub: "" })).toBeNull();
-    expect(normalizeProfile("FACEBOOK", { id: 99 })).toBeNull();
+    expect(normalizeProfile({ name: "Болд" })).toBeNull();
+    expect(normalizeProfile({ sub: "" })).toBeNull();
+    expect(normalizeProfile({ sub: 99 })).toBeNull();
   });
 
   it("treats a blank name as absent so a fallback can be chosen", () => {
-    expect(normalizeProfile("GOOGLE", { sub: "1", name: "   " })?.name).toBeNull();
+    expect(normalizeProfile({ sub: "1", name: "   " })?.name).toBeNull();
   });
 });

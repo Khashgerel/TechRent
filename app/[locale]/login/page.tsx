@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { AuthCard, AuthLayout } from "@/components/auth/auth-card";
 import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { LegalLinks } from "@/components/legal/legal-links";
@@ -41,13 +42,26 @@ export default async function LoginPage({
     typeof rawError === "string" && ERRORS.has(rawError) ? rawError : null;
 
   const t = await getTranslations("auth");
+  const tStaff = await getTranslations("staffAuth");
 
   return (
     <AuthLayout>
       <AuthCard
         title={t("loginTitle")}
         description={t("socialOnlySubtitle")}
-        footer={<LegalLinks />}
+        footer={
+          <div className="flex flex-col gap-2">
+            <p className="text-[13px] text-ink-500">
+              <Link
+                href="/staff-login"
+                className="font-semibold transition-colors hover:text-ink-900"
+              >
+                {tStaff("title")}
+              </Link>
+            </p>
+            <LegalLinks />
+          </div>
+        }
       >
         {error ? (
           <Alert tone="critical" className="mb-5">

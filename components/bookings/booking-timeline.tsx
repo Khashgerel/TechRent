@@ -29,14 +29,19 @@ export function BookingTimeline({ status }: { status: BookingStatus }) {
   const current = STEPS.indexOf(status);
 
   return (
-    <ol className="flex items-center">
+    // Five Mongolian step names never fit across a phone, so the track runs
+    // down the card until there is room to lay it out as a row.
+    <ol className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-0">
       {STEPS.map((step, index) => {
         const done = index < current;
         const active = index === current;
 
         return (
-          <li key={step} className="flex flex-1 items-center last:flex-none">
-            <div className="flex flex-col items-center gap-1.5">
+          <li
+            key={step}
+            className="flex items-center gap-3 sm:min-w-0 sm:flex-1 sm:gap-0 sm:last:flex-none"
+          >
+            <div className="flex min-w-0 items-center gap-3 sm:flex-col sm:gap-1.5">
               <span
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold transition-colors",
@@ -49,7 +54,9 @@ export function BookingTimeline({ status }: { status: BookingStatus }) {
               </span>
               <span
                 className={cn(
-                  "whitespace-nowrap text-[11px] font-bold",
+                  // Wrapped rather than nowrap: in a row the names have to fold
+                  // onto a second line instead of pushing the track wider.
+                  "text-[11px] font-bold leading-tight sm:text-balance sm:px-0.5 sm:text-center",
                   active ? "text-ink-900" : "text-ink-400",
                 )}
               >
@@ -60,7 +67,7 @@ export function BookingTimeline({ status }: { status: BookingStatus }) {
             {index < STEPS.length - 1 ? (
               <span
                 className={cn(
-                  "mx-1 mb-5 h-0.5 flex-1 rounded-full",
+                  "mx-1 mb-5 hidden h-0.5 min-w-2 flex-1 rounded-full sm:block",
                   index < current ? "bg-positive" : "bg-ink-200",
                 )}
               />
