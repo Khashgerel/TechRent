@@ -22,7 +22,13 @@ demo — real database and real state machines, simulated money.
   server keeps its ports (51214 / 51215) across restarts, so `.env` stays valid.
   To keep it alive independently of any shell:
   `Start-Process cmd -ArgumentList "/c npx prisma dev -n techrent" -WindowStyle Hidden`
-- `npm run db:reset` — migrate + reseed to a known demo state
+- `npm run db:reset` — migrate + reseed to a known demo state. It wipes every
+  table first, so it is only for a database holding nothing but demo data.
+- `npm run db:seed:demo` — load the same demo fixtures additively. It removes
+  only the rows a previous demo seed created (matched by fixture phone number)
+  and keeps real sign-ups, the `admin:create` staff account and real invoices,
+  so it is what to run against a deployment. Re-runnable. Takes ~25 minutes and
+  prints each stage as it goes.
 - `npm run dev` — dev server on :3000
 - `npm run typecheck` / `npm run lint` / `npm run test`
 - `npm run check:messages` — fails if the mn/en catalogs drift apart
